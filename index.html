@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Turf Booking | Book Your Game Now</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+
+    <!-- Tailwind CSS (CDN for quick setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        turf: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        dark: {
+                            800: '#1f2937',
+                            900: '#111827',
+                            950: '#030712'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark-950 text-gray-100 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-dark-950/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 bg-turf-500 rounded-lg flex items-center justify-center shadow-lg shadow-turf-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5">
+                            </path>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-white">PRO<span
+                            class="text-turf-500">TURF</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#"
+                            class="hover:text-turf-500 transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#book-now"
+                            class="hover:text-turf-500 transition-colors px-3 py-2 rounded-md text-sm font-medium">Book
+                            Now</a>
+                        <a href="#facilities"
+                            class="hover:text-turf-500 transition-colors px-3 py-2 rounded-md text-sm font-medium">Facilities</a>
+                        <a href="#contact"
+                            class="hover:text-turf-500 transition-colors px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-gray-300 hover:text-turf-500 focus:outline-none transition-colors">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobile-sidebar"
+        class="fixed inset-y-0 right-0 z-[60] w-64 bg-dark-900 border-l border-gray-800 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden shadow-2xl">
+        <div class="flex items-center justify-between p-6 border-b border-gray-800">
+            <span class="font-bold text-xl text-white">Menu</span>
+            <button id="close-sidebar-btn" class="text-gray-400 hover:text-white transition-colors">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="px-4 py-6 space-y-2 flex flex-col">
+            <a href="#"
+                class="mobile-link text-gray-300 hover:text-white hover:bg-dark-800 px-4 py-3 rounded-xl text-lg font-medium transition-all">Home</a>
+            <a href="#book-now"
+                class="mobile-link text-gray-300 hover:text-white hover:bg-dark-800 px-4 py-3 rounded-xl text-lg font-medium transition-all">Book
+                Now</a>
+            <a href="#facilities"
+                class="mobile-link text-gray-300 hover:text-white hover:bg-dark-800 px-4 py-3 rounded-xl text-lg font-medium transition-all">Facilities</a>
+            <a href="#contact"
+                class="mobile-link text-gray-300 hover:text-white hover:bg-dark-800 px-4 py-3 rounded-xl text-lg font-medium transition-all">Contact</a>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay"
+        class="fixed inset-0 bg-black/60 z-[55] hidden md:hidden backdrop-blur-sm transition-opacity duration-300 opacity-0">
+    </div>
+
+    <!-- Hero Section -->
+    <div class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex-grow">
+        <div
+            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1529900965600-71c82c4623ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-20">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-950 via-dark-950/60 to-transparent"></div>
+
+        <div
+            class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-10 mb-10 md:mb-0 z-10">
+                <h1
+                    class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Elevate Your Game at <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-turf-400 to-turf-600">Premium
+                        Fields</span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-300 mb-8 max-w-2xl mx-auto md:mx-0">
+                    Experience top-tier artificial turf for 5-a-side, 7-a-side, and cricket. Open 24/7. Book your slot
+                    online in seconds.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#book-now"
+                        class="px-8 py-4 bg-turf-600 hover:bg-turf-500 text-white rounded-xl font-semibold text-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-turf-500/30 flex items-center justify-center gap-2">
+                        Book a Slot
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 w-full z-10 relative">
+                <!-- Glowing element behind -->
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-turf-600 to-green-400 rounded-2xl blur opacity-20 animate-pulse">
+                </div>
+
+                <!-- Booking Widget Glassmorphism -->
+                <div id="booking"
+                    class="relative bg-dark-900/60 backdrop-blur-xl border border-gray-700/50 p-6 sm:p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-turf-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        Quick Booking
+                    </h2>
+
+                    <div class="space-y-6">
+                        <!-- Date Picker -->
+                        <div>
+                            <label for="date-picker" class="block text-sm font-medium text-gray-400 mb-2">Select
+                                Date</label>
+                            <input type="text" id="date-picker" placeholder="Choose your date"
+                                class="w-full bg-dark-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-turf-500 focus:border-transparent transition-all cursor-pointer">
+                        </div>
+
+                        <!-- Time Slots (Dynamic) -->
+                        <div id="time-slots-container" class="hidden">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="block text-sm font-medium text-gray-400">Available Slots</label>
+                                <span
+                                    class="text-xs text-turf-500 bg-turf-500/10 px-2 py-1 rounded-full border border-turf-500/20"
+                                    id="selected-date-display">Today</span>
+                            </div>
+
+                            <div id="slots-grid"
+                                class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- Slots injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Summary & Submit -->
+                        <div id="booking-summary" class="hidden pt-4 border-t border-gray-700/50">
+                            <div class="flex justify-between items-end mb-6">
+                                <div>
+                                    <p class="text-sm text-gray-400">Selected Slot</p>
+                                    <p class="text-lg font-bold text-white" id="summary-time">--</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-400">Price</p>
+                                    <p class="text-2xl font-bold text-turf-400">₹1200</p>
+                                </div>
+                            </div>
+                            <button id="book-btn"
+                                class="w-full py-4 bg-turf-600 hover:bg-turf-500 text-white rounded-xl font-bold text-lg transition-all shadow-lg shadow-turf-500/25">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Booking Section -->
+    <section id="book-now" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Book Your Slot</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Select your preferred date and time to reserve the turf. Our
+                    detailed calendar shows real-time availability.</p>
+            </div>
+
+            <div class="bg-dark-800 rounded-2xl p-6 md:p-10 shadow-xl border border-gray-800">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-1">
+                        <h3 class="text-xl font-semibold text-white mb-4">1. Select Date</h3>
+                        <input type="text" id="detailed-date-picker" placeholder="Choose your date"
+                            class="w-full bg-dark-950 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-turf-500 focus:border-transparent transition-all cursor-pointer">
+
+                        <div class="mt-8">
+                            <h3 class="text-xl font-semibold text-white mb-4">Legend</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center gap-3"><span
+                                        class="w-4 h-4 rounded bg-dark-950 border border-gray-700"></span><span
+                                        class="text-gray-400">Available</span></div>
+                                <div class="flex items-center gap-3"><span
+                                        class="w-4 h-4 rounded bg-turf-600/20 border border-turf-500"></span><span
+                                        class="text-gray-400">Selected</span></div>
+                                <div class="flex items-center gap-3"><span
+                                        class="w-4 h-4 rounded bg-dark-950/50 border border-gray-800 opacity-50"></span><span
+                                        class="text-gray-400">Booked</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <h3 class="text-xl font-semibold text-white mb-4">2. Select Time <span
+                                id="detailed-date-display" class="text-sm font-normal text-turf-500 ml-2"></span></h3>
+
+                        <div id="detailed-time-slots-container" class="hidden">
+                            <div id="detailed-slots-grid"
+                                class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 max-h-80 overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- Slots injected by JS -->
+                            </div>
+
+                            <div id="detailed-booking-summary" class="hidden mt-10 pt-8 border-t border-gray-800">
+                                <div
+                                    class="bg-dark-950 rounded-xl p-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+                                    <div>
+                                        <p class="text-sm text-gray-400">Selected Slot</p>
+                                        <p class="text-xl font-bold text-white" id="detailed-summary-time">--</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Price</p>
+                                        <p class="text-2xl font-bold text-turf-400">₹1200</p>
+                                    </div>
+                                    <button id="detailed-book-btn"
+                                        class="px-8 py-3 bg-turf-600 hover:bg-turf-500 text-white rounded-xl font-bold transition-all shadow-lg shadow-turf-500/25 whitespace-nowrap">
+                                        Confirm Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="detailed-empty-state"
+                            class="flex flex-col items-center justify-center h-48 bg-dark-950/50 rounded-xl border border-dashed border-gray-700">
+                            <svg class="w-10 h-10 text-gray-600 mb-3" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                            <p class="text-gray-500">Please select a date first</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="py-20 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Facilities</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Premium artificial turf suitable for multiple sports.
+                    Experience the best playing conditions day or night.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Football -->
+                <div
+                    class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-turf-500/50 transition-colors group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="./assets/img/football_turf.png" alt="Football Turf"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Football (5v5 & 7v7)</h3>
+                        <p class="text-gray-400 mb-4">FIFA-approved artificial grass with shock pads for injury
+                            prevention. Perfect for fast-paced 5-a-side and 7-a-side matches.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-turf-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg> Premium Quality Turf</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-turf-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg> FIFA Standard Goal Posts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cricket -->
+                <div
+                    class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-turf-500/50 transition-colors group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Cricket Pitch"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Box Cricket</h3>
+                        <p class="text-gray-400 mb-4">Fully enclosed nets with high-quality pitch. Enjoy an
+                            uninterrupted game of box cricket with friends and family.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-turf-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg> Fully Enclosed Netting</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-turf-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg> True Bounce Pitch</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tennis -->
+                <div
+                    class="bg-dark-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-turf-500/50 transition-colors group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Tennis"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Tennis</h3>
+                        <p class="text-gray-400 mb-4">Multipurpose courts marked for tennis. Well-lit and maintained to
+                            provide a professional playing experience.</p>
+                        <ul class="text-sm text-gray-500 space-y-2">
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-turf-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg> Standard Court Dimensions</li>
+                            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-turf-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg> Equipment Rental Available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-dark-800 rounded-3xl p-8 md:p-12 border border-gray-800 relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div
+                    class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-turf-600 rounded-full blur-3xl opacity-10">
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 relative z-10">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Get in Touch</h2>
+                        <p class="text-gray-400 mb-8 max-w-md">Have questions about corporate bookings, tournaments, or
+                            memberships? Contact us today.</p>
+
+                        <div class="space-y-6">
+                            <!-- Address -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-dark-950 rounded-xl flex items-center justify-center flex-shrink-0 border border-gray-700 text-turf-500">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-white mb-1">Address</h4>
+                                    <p class="text-gray-400">123 Sports Avenue, Play City<br>Landmark: Near Central Mall
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-dark-950 rounded-xl flex items-center justify-center flex-shrink-0 border border-gray-700 text-turf-500">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-white mb-1">Phone</h4>
+                                    <p class="text-gray-400">+91 98765 43210<br>+91 98765 43211</p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-dark-950 rounded-xl flex items-center justify-center flex-shrink-0 border border-gray-700 text-turf-500">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-white mb-1">Email</h4>
+                                    <p class="text-gray-400">hello@proturf.com<br>bookings@proturf.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Map Placeholder -->
+                    <div
+                        class="h-64 lg:h-auto bg-dark-950 rounded-2xl border border-gray-700 overflow-hidden flex items-center justify-center relative">
+                        <!-- We could put an iframe here, using a placeholder image for now -->
+                        <div
+                            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center opacity-40 grayscale">
+                        </div>
+                        <div class="absolute inset-0 bg-dark-950/60 flex items-center justify-center">
+                            <a href="#"
+                                class="px-6 py-3 bg-dark-800 hover:bg-dark-700 text-white border border-gray-600 rounded-lg font-medium transition-colors flex items-center gap-2 shadow-xl backdrop-blur-sm">
+                                <svg class="w-5 h-5 text-turf-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Open in Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Flow Modals -->
+    <!-- Modal Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 z-[70] hidden backdrop-blur-sm transition-opacity duration-300 opacity-0 flex items-center justify-center p-4">
+        
+        <!-- Step 1: Mobile Number Modal -->
+        <div id="mobile-number-modal" class="bg-dark-900 border border-gray-800 rounded-2xl w-full max-w-md p-6 sm:p-8 shadow-2xl transform scale-95 opacity-0 transition-all duration-300 hidden">
+            <h3 class="text-2xl font-bold text-white mb-2">Enter Mobile Number</h3>
+            <p class="text-gray-400 text-sm mb-6">We'll send your booking confirmation via SMS.</p>
+            
+            <div class="mb-6">
+                <label for="user-mobile" class="block text-sm font-medium text-gray-400 mb-2">Mobile Number</label>
+                <div class="flex">
+                    <span class="inline-flex items-center px-4 rounded-l-xl border border-r-0 border-gray-700 bg-dark-950 text-gray-400 sm:text-sm">
+                        +91
+                    </span>
+                    <input type="tel" id="user-mobile" placeholder="98765 43210" class="flex-1 min-w-0 block w-full px-4 py-3 rounded-none rounded-r-xl bg-dark-800 border border-gray-700 text-white focus:ring-turf-500 focus:border-turf-500 sm:text-sm transition-colors">
+                </div>
+                <p id="mobile-error" class="text-red-500 text-xs mt-2 hidden">Please enter a valid 10-digit mobile number.</p>
+            </div>
+            
+            <div class="flex gap-4">
+                <button id="cancel-mobile-btn" class="flex-1 px-4 py-3 bg-dark-800 hover:bg-dark-700 text-white rounded-xl font-medium transition-colors">Cancel</button>
+                <button id="submit-mobile-btn" class="flex-1 px-4 py-3 bg-turf-600 hover:bg-turf-500 text-white rounded-xl font-bold transition-colors shadow-lg shadow-turf-500/20">Continue</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Final Confirmation Modal -->
+        <div id="confirmation-modal" class="bg-dark-900 border border-gray-800 rounded-2xl w-full max-w-md p-6 sm:p-8 shadow-2xl transform scale-95 opacity-0 transition-all duration-300 hidden">
+            <div class="w-16 h-16 bg-turf-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-turf-500/50">
+                <svg class="w-8 h-8 text-turf-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white text-center mb-6">Confirm Booking</h3>
+            
+            <div class="bg-dark-950 border border-gray-800 rounded-xl p-5 mb-6 space-y-4">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                    <span class="text-gray-400 text-sm">Date</span>
+                    <span id="confirm-date" class="text-white font-medium">--</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                    <span class="text-gray-400 text-sm">Time Slot</span>
+                    <span id="confirm-time" class="text-white font-medium">--</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                    <span class="text-gray-400 text-sm">Mobile</span>
+                    <span id="confirm-mobile" class="text-white font-medium">--</span>
+                </div>
+                <div class="flex justify-between items-center pt-1">
+                    <span class="text-gray-400 text-sm">Total Amount</span>
+                    <span class="text-turf-400 font-bold text-lg">₹1200</span>
+                </div>
+            </div>
+            
+            <div class="flex gap-4">
+                <button id="back-to-mobile-btn" class="px-4 py-3 bg-dark-800 hover:bg-dark-700 text-white rounded-xl font-medium transition-colors">Back</button>
+                <button id="final-confirm-btn" class="flex-1 px-4 py-3 bg-turf-600 hover:bg-turf-500 text-white rounded-xl font-bold transition-colors shadow-lg shadow-turf-500/20 flex justify-center items-center">
+                    Pay at Venue
+                </button>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="bg-dark-900 border border-gray-800 rounded-2xl w-full max-w-sm p-8 shadow-2xl text-center transform scale-95 opacity-0 transition-all duration-300 hidden">
+            <div class="w-20 h-20 bg-turf-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-turf-500/40">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Booking Confirmed!</h3>
+            <p class="text-gray-400 text-sm mb-8">Your slot has been reserved. You will receive an SMS confirmation shortly.</p>
+            <button id="close-success-btn" class="w-full px-4 py-3 bg-dark-800 hover:bg-dark-700 text-white rounded-xl font-medium transition-colors border border-gray-700">Done</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-950 border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 Pro Turf Booking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
