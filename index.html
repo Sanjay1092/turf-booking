@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/img/favicon.png">
+
     <!-- Flatpickr CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
@@ -213,7 +216,7 @@
                                 </div>
                                 <div class="text-right">
                                     <p class="text-sm text-gray-400">Price</p>
-                                    <p class="text-2xl font-bold text-turf-400">₹1200</p>
+                                    <p id="summary-price" class="text-2xl font-bold text-turf-400">₹1200</p>
                                 </div>
                             </div>
                             <button id="book-btn"
@@ -278,7 +281,7 @@
                                     </div>
                                     <div>
                                         <p class="text-sm text-gray-400">Price</p>
-                                        <p class="text-2xl font-bold text-turf-400">₹1200</p>
+                                        <p id="detailed-summary-price" class="text-2xl font-bold text-turf-400">₹1200</p>
                                     </div>
                                     <button id="detailed-book-btn"
                                         class="px-8 py-3 bg-turf-600 hover:bg-turf-500 text-white rounded-xl font-bold transition-all shadow-lg shadow-turf-500/25 whitespace-nowrap">
@@ -540,7 +543,7 @@
                 </div>
                 <div class="flex justify-between items-center pt-1">
                     <span class="text-gray-400 text-sm">Total Amount</span>
-                    <span class="text-turf-400 font-bold text-lg">₹1200</span>
+                    <span id="confirm-price" class="text-turf-400 font-bold text-lg">₹1200</span>
                 </div>
             </div>
             

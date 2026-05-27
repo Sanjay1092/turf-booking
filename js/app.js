@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bookBtn = document.getElementById('book-btn');
 
     let selectedDate = null;
-    let selectedSlot = null;
+    let selectedSlots = [];
 
     // Initialize Flatpickr
     const fp = flatpickr(datePickerInput, {
@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const dateOptions = { weekday: 'short', month: 'short', day: 'numeric' };
                 selectedDateDisplay.textContent = selectedDate.toLocaleDateString('en-US', dateOptions);
                 
-                // Reset selected slot
-                selectedSlot = null;
+                // Reset selected slots
+                selectedSlots = [];
                 bookingSummary.classList.add('hidden');
                 
                 // Generate and show slots
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Skip past hours if today
             if (isToday && i <= currentHour) continue;
 
-            const isBooked = Math.random() < 0.3; // Simulate 30% slots booked randomly
+            const isBooked = false; // Backend now handles selection
 
             const slotBtn = document.createElement('button');
             const formattedTime = formatHour(i);
@@ -82,27 +82,50 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function selectSlot(btnElement, time) {
-        // Deselect previous
-        const prevSelected = slotsGrid.querySelector('.selected-slot');
-        if (prevSelected) {
-            prevSelected.classList.remove('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
-            prevSelected.classList.add('bg-dark-800', 'border-gray-700', 'text-gray-300');
-        }
+    function sortTimes(times) {
+        return times.sort((a, b) => {
+            const parseTime = t => {
+                let [hour, modifier] = t.split(' ');
+                let [h, m] = hour.split(':');
+                if (h === '12') h = '0';
+                if (modifier === 'PM') h = parseInt(h, 10) + 12;
+                return parseInt(h, 10);
+            };
+            return parseTime(a) - parseTime(b);
+        });
+    }
 
-        // Select new
-        btnElement.classList.remove('bg-dark-800', 'border-gray-700', 'text-gray-300');
-        btnElement.classList.add('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
+    function selectSlot(btnElement, time) {
+        const isSelected = btnElement.classList.contains('selected-slot');
         
-        selectedSlot = time;
+        if (isSelected) {
+            // Deselect
+            btnElement.classList.remove('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
+            btnElement.classList.add('bg-dark-800', 'border-gray-700', 'text-gray-300');
+            selectedSlots = selectedSlots.filter(t => t !== time);
+        } else {
+            // Select
+            btnElement.classList.remove('bg-dark-800', 'border-gray-700', 'text-gray-300');
+            btnElement.classList.add('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
+            selectedSlots.push(time);
+        }
         
         // Show summary
-        summaryTime.textContent = time;
-        bookingSummary.classList.remove('hidden');
-        
-        // Slight scroll to summary if on mobile
-        if(window.innerWidth < 640) {
-            bookingSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (selectedSlots.length > 0) {
+            summaryTime.textContent = sortTimes(selectedSlots).join(', ');
+            
+            // Update summary price dynamically
+            const summaryPriceEl = document.getElementById('summary-price');
+            if (summaryPriceEl) summaryPriceEl.textContent = `₹${1200 * selectedSlots.length}`;
+            
+            bookingSummary.classList.remove('hidden');
+            
+            // Slight scroll to summary if on mobile
+            if(window.innerWidth < 640 && !isSelected) {
+                bookingSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        } else {
+            bookingSummary.classList.add('hidden');
         }
     }
 
@@ -114,10 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Handle Quick Booking Submission
     bookBtn.addEventListener('click', () => {
-        if (!selectedDate || !selectedSlot) return;
+        if (!selectedDate || selectedSlots.length === 0) return;
         
         currentBookingDate = selectedDate;
-        currentBookingSlot = selectedSlot;
+        currentBookingSlots = [...selectedSlots];
         
         openMobileNumberModal();
     });
@@ -133,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const detailedEmptyState = document.getElementById('detailed-empty-state');
 
     let detailedSelectedDate = null;
-    let detailedSelectedSlot = null;
+    let detailedSelectedSlots = [];
 
     if (detailedDatePickerInput) {
         const detailedFp = flatpickr(detailedDatePickerInput, {
@@ -150,8 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const dateOptions = { weekday: 'short', month: 'short', day: 'numeric' };
                     detailedDateDisplay.textContent = `for ${detailedSelectedDate.toLocaleDateString('en-US', dateOptions)}`;
                     
-                    // Reset selected slot
-                    detailedSelectedSlot = null;
+                    // Reset selected slots
+                    detailedSelectedSlots = [];
                     detailedBookingSummary.classList.add('hidden');
                     
                     // Generate and show slots
@@ -176,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let i = startHour; i <= endHour; i++) {
                 if (isToday && i <= currentHour) continue;
 
-                const isBooked = Math.random() < 0.3; 
+                const isBooked = false; // Backend now handles selection
 
                 const slotBtn = document.createElement('button');
                 const formattedTime = formatHour(i);
@@ -206,30 +229,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function selectDetailedSlot(btnElement, time) {
-            const prevSelected = detailedSlotsGrid.querySelector('.selected-slot');
-            if (prevSelected) {
-                prevSelected.classList.remove('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
-                prevSelected.classList.add('bg-dark-950', 'border-gray-700', 'text-gray-300');
+            const isSelected = btnElement.classList.contains('selected-slot');
+            
+            if (isSelected) {
+                btnElement.classList.remove('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
+                btnElement.classList.add('bg-dark-950', 'border-gray-700', 'text-gray-300');
+                detailedSelectedSlots = detailedSelectedSlots.filter(t => t !== time);
+            } else {
+                btnElement.classList.remove('bg-dark-950', 'border-gray-700', 'text-gray-300');
+                btnElement.classList.add('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
+                detailedSelectedSlots.push(time);
             }
-
-            btnElement.classList.remove('bg-dark-950', 'border-gray-700', 'text-gray-300');
-            btnElement.classList.add('selected-slot', 'bg-turf-600/20', 'border-turf-500', 'text-white');
             
-            detailedSelectedSlot = time;
-            
-            detailedSummaryTime.textContent = time;
-            detailedBookingSummary.classList.remove('hidden');
-            
-            if(window.innerWidth < 1024) {
-                detailedBookingSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (detailedSelectedSlots.length > 0) {
+                detailedSummaryTime.textContent = sortTimes(detailedSelectedSlots).join(', ');
+                
+                // Update detailed summary price dynamically
+                const detailedSummaryPriceEl = document.getElementById('detailed-summary-price');
+                if (detailedSummaryPriceEl) detailedSummaryPriceEl.textContent = `₹${1200 * detailedSelectedSlots.length}`;
+                
+                detailedBookingSummary.classList.remove('hidden');
+                
+                if(window.innerWidth < 1024 && !isSelected) {
+                    detailedBookingSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            } else {
+                detailedBookingSummary.classList.add('hidden');
             }
         }
 
         detailedBookBtn.addEventListener('click', () => {
-            if (!detailedSelectedDate || !detailedSelectedSlot) return;
+            if (!detailedSelectedDate || detailedSelectedSlots.length === 0) return;
 
             currentBookingDate = detailedSelectedDate;
-            currentBookingSlot = detailedSelectedSlot;
+            currentBookingSlots = [...detailedSelectedSlots];
             
             openMobileNumberModal();
         });
@@ -237,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Booking Modal Flow Logic ---
     let currentBookingDate = null;
-    let currentBookingSlot = null;
+    let currentBookingSlots = [];
     let userMobileNumber = '';
 
     const modalBackdrop = document.getElementById('modal-backdrop');
@@ -303,7 +336,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Populate confirm modal
         const dateOptions = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
         document.getElementById('confirm-date').textContent = currentBookingDate.toLocaleDateString('en-US', dateOptions);
-        document.getElementById('confirm-time').textContent = currentBookingSlot;
+        document.getElementById('confirm-time').textContent = currentBookingSlots.join(', ');
+        
+        // Update price calculation based on number of slots (e.g., 1200 per slot)
+        const totalAmount = 1200 * currentBookingSlots.length;
+        const confirmPriceEl = document.getElementById('confirm-price');
+        if (confirmPriceEl) confirmPriceEl.textContent = `₹${totalAmount}`;
+
         document.getElementById('confirm-mobile').textContent = '+91 ' + userMobileNumber;
         
         setTimeout(() => {
@@ -327,7 +366,8 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             // Call the Node.js backend
             const dateStr = currentBookingDate.toLocaleDateString();
-            const message = `Booking Confirmed!\nProTurf\nDate: ${dateStr}\nTime: ${currentBookingSlot}\nAmount: Rs.1200\nSee you on the pitch!`;
+            const totalAmount = 1200 * currentBookingSlots.length;
+            const message = `Booking Confirmed!\nProTurf\nDate: ${dateStr}\nTimes: ${currentBookingSlots.join(', ')}\nAmount: Rs.${totalAmount}\nSee you on the pitch!`;
             
             const response = await fetch('http://localhost:3000/api/send-sms', {
                 method: 'POST',
